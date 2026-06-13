@@ -1,0 +1,393 @@
+:root {
+    --green: #146c43;
+    --yellow: #f5c542;
+    --bg: #dedede;
+    --text: #1f2933;
+    --muted: #787878;
+    --border: #dcdcdcd6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    ;
+}
+
+main {
+     min-height: auto;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+
+a {
+    color: var(--green);
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1px;
+}
+
+.admin-header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+}
+
+.admin-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--green);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.logo {
+    width: 100px;
+}
+
+.brand .logo {
+    max-height: 45px;
+    width: auto;
+}
+
+.site-nav {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    list-style: none;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.5rem;
+    transition: all 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--green);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--green);
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+.auth-card {
+    max-width: 400px;
+    margin: 9rem auto;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+textarea {
+    min-height: 110px;
+}
+
+.sidebar-menu {
+    display: none;
+    position: fixed;
+    left: -100%;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background-color: white;
+    border-right: 1px solid var(--border);
+    padding: 3rem 0 1rem 0;
+    transition: left 0.3s ease;
+    z-index: 1001;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.sidebar-menu.open,
+.sidebar-menu.show {
+    left: 0;
+    display: block;
+}
+
+.sidebar-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text);
+    padding: 0.5rem;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.sidebar-overlay.open,
+.sidebar-overlay.show {
+    display: block;
+}
+
+.sidebar-link {
+    display: block;
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--green);
+    border-left-color: var(--green);
+    padding-left: 1.2rem;
+}
+
+.site-footer {
+   background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+    text-align: center;
+    color: var(--muted);
+    padding: 16px 0;
+    margin-top: auto;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 25px 20px;
+    margin: 1rem !important;
+}
+
+.overview-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px ;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, .05);
+    margin: 10px 20px;
+}
+
+.button,
+button {
+    border: 0;
+    background: var(--green);
+    color: white;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.button-secondary,
+.btn-secondary {
+    background: var(--yellow) !important;
+    border-color: var(--yellow) !important;
+    color: #1f2933 !important;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin-bottom: 1rem !important;
+}
+
+.form-grid {
+    display: grid;
+    gap: 15px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+textarea {
+    min-height: 110px;
+    text-decoration:line-through;
+}
+
+.table-wrap {
+     background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, .05);
+    padding: 1.1rem;
+    margin-top: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.flash-message {
+    background: #fff7d6;
+    border: 1px solid #f5d45f;
+    border-radius: 4px;
+    padding: 12px;
+    margin: 12px 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #eef7f1;
+    color: var(--green);
+    font-size: 0.85rem;
+}
+
+.status-sold,
+.status-removed {
+    background: #f2f4f7;
+    color: #475467;
+}
+
+
+@media (max-width: 768px) {
+    .admin-header {
+        padding: 1rem 0;
+    }
+
+    .admin-header .container {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0 1rem;
+    }
+
+    .site-nav {
+        display: none !important;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .auth-card {
+        margin: 2rem auto 1.5rem;
+        padding: 10rem 1rem;
+        min-width: none;
+    }
+    .auth-card form {
+        gap: 2rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .card {
+        margin: 1rem 0;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .card h1,
+    .card p {
+        margin: 0;
+    }
+
+   
+
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .admin-header .container {
+        gap: 0.5rem;
+    }
+
+    .logo {
+        width: 80px;
+    }
+
+    .nav-link {
+        padding: 4px 6px;
+        font-size: 0.8rem;
+    }
+
+    .auth-card {
+        margin: 3rem auto 1rem;
+    }
+}
